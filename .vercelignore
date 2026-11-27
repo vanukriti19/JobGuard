@@ -1,0 +1,8 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+static/index.html.bak

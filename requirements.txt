@@ -1,0 +1,9 @@
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+pytest>=8.0
+pypdf>=4.0
+# Postgres driver, only used when DATABASE_URL is set (e.g. on Vercel)
+psycopg[binary]>=3.2; python_version < "3.15"
+# optional, only for detector/graph.py
+# langgraph>=0.2

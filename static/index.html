@@ -1,0 +1,2781 @@
+<!doctype html>
+<html lang="en" data-theme="vintage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobGuard — Forensic Internship & Job Scam Detection Bureau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<!-- Tesseract.js Client-Side OCR for Screenshots & Photos -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+/* ==========================================================================
+   VINTAGE PINTEREST-CODED PALETTE & FOUNDATIONS
+   ========================================================================== */
+:root {
+  --bg-page: #f6f1e6;
+  --bg-desk: #ede4d3;
+  --bg-card: #fdfbf7;
+  --bg-card-alt: #f4ecdc;
+  --bg-input: #faf6ee;
+  --ink-primary: #241d17;
+  --ink-secondary: #584b3f;
+  --ink-muted: #887869;
+  --line: #d8c7b2;
+  --line-light: #e8ded0;
+  --line-dark: #b8a287;
+  
+  --tape-color: rgba(230, 220, 198, 0.82);
+  --tape-border: rgba(188, 172, 144, 0.45);
+  --brass: #b8860b;
+  --brass-dark: #664b05;
+  --wax: #8b2323;
+  --wax-shadow: rgba(139, 35, 35, 0.35);
+
+  --red: #a8241d;
+  --red-bg: #faeaeb;
+  --red-border: #da7b75;
+  --red-stamp: #991d17;
+  --red-mark: #ffd8d6;
+
+  --amber: #b86d12;
+  --amber-bg: #fdf5ea;
+  --amber-border: #e2a65d;
+  --amber-stamp: #ad6209;
+  --amber-mark: #ffecb8;
+
+  --green: #236539;
+  --green-bg: #edf7f1;
+  --green-border: #71b287;
+  --green-stamp: #1a562d;
+  --green-mark: #d5f4e0;
+
+  --shadow-sm: 0 2px 6px rgba(45, 30, 15, 0.05);
+  --shadow-md: 0 6px 18px rgba(45, 30, 15, 0.08), 0 1px 3px rgba(45, 30, 15, 0.05);
+  --shadow-lg: 0 14px 34px rgba(45, 30, 15, 0.12), 0 3px 8px rgba(45, 30, 15, 0.07);
+  --shadow-hover: 0 16px 36px rgba(45, 30, 15, 0.14), 0 4px 10px rgba(45, 30, 15, 0.09);
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-type: 'Special Elite', 'Courier Prime', 'Courier New', monospace;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-page: #141210;
+  --bg-desk: #1a1714;
+  --bg-card: #221e19;
+  --bg-card-alt: #2a251f;
+  --bg-input: #1b1713;
+  --ink-primary: #ede3d5;
+  --ink-secondary: #b8aba0;
+  --ink-muted: #827568;
+  --line: #3d352c;
+  --line-light: #2d2620;
+  --line-dark: #574b3f;
+
+  --tape-color: rgba(62, 53, 43, 0.85);
+  --tape-border: rgba(94, 82, 69, 0.5);
+  --brass: #d4a017;
+  --brass-dark: #4d3905;
+  --wax: #a82e2e;
+  --wax-shadow: rgba(0, 0, 0, 0.6);
+
+  --red: #ff6e63;
+  --red-bg: #2d1615;
+  --red-border: #752924;
+  --red-stamp: #ff766c;
+  --red-mark: #59201c;
+
+  --amber: #f8b853;
+  --amber-bg: #2c1f10;
+  --amber-border: #754e17;
+  --amber-stamp: #fbbd63;
+  --amber-mark: #543912;
+
+  --green: #5cd988;
+  --green-bg: #112a1b;
+  --green-border: #226137;
+  --green-stamp: #63e390;
+  --green-mark: #164627;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  line-height: 1.55;
+  padding: 24px 16px 80px;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(184, 134, 11, 0.035) 0%, transparent 22%),
+    radial-gradient(circle at 90% 80%, rgba(139, 35, 35, 0.035) 0%, transparent 25%),
+    linear-gradient(rgba(180, 160, 135, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 160, 135, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ==========================================================================
+   VINTAGE TACTILE TEXTURES & WASHI TAPE
+   ========================================================================== */
+.washi-strip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-0.85deg);
+  width: 130px;
+  height: 24px;
+  background: var(--tape-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-top: 1px dashed var(--tape-border);
+  border-bottom: 1px dashed var(--tape-border);
+  clip-path: polygon(4px 0%, calc(100% - 4px) 0%, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0% 50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.washi-corner-l {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  transform: rotate(-5deg);
+  width: 80px;
+  height: 20px;
+  background: var(--tape-color);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border-top: 1px dashed var(--tape-border);
+  border-bottom: 1px dashed var(--tape-border);
+  clip-path: polygon(3px 0%, calc(100% - 3px) 0%, 100% 50%, calc(100% - 3px) 100%, 3px 100%, 0% 50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.washi-corner-r {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  transform: rotate(4deg);
+  width: 80px;
+  height: 20px;
+  background: var(--tape-color);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border-top: 1px dashed var(--tape-border);
+  border-bottom: 1px dashed var(--tape-border);
+  clip-path: polygon(3px 0%, calc(100% - 3px) 0%, 100% 50%, calc(100% - 3px) 100%, 3px 100%, 0% 50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.paperclip-accent {
+  position: absolute;
+  top: -14px;
+  right: 36px;
+  width: 20px;
+  height: 48px;
+  border: 3px solid var(--brass);
+  border-radius: 12px 12px 6px 6px;
+  background: transparent;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.85;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+  transform: rotate(6deg);
+}
+
+/* ==========================================================================
+   HEADER: BUREAU DISPATCH & WAX SEAL
+   ========================================================================== */
+header {
+  position: relative;
+  border-bottom: 2px solid var(--line-dark);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.header-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.docket-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+  background: var(--bg-card-alt);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-icon-pill {
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  padding: 5px 12px;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.btn-icon-pill:hover {
+  background: var(--bg-card-alt);
+  border-color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+.btn-icon-pill.active {
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  border-color: var(--ink-primary);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-unit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wax-seal {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b53838, var(--wax) 70%, #541111);
+  box-shadow: 0 4px 14px var(--wax-shadow), inset 0 2px 4px rgba(255,255,255,0.25);
+  display: grid;
+  place-items: center;
+  color: #faecec;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 20px;
+  border: 2px solid rgba(255,255,255,0.18);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+.wax-seal:hover {
+  transform: scale(1.08) rotate(-4deg);
+}
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,0.3);
+}
+
+.title-group h1 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.title-group h1 span.edition {
+  font-family: var(--font-type);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.title-group p {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+  max-width: 650px;
+}
+
+/* Postmark Stamp */
+.postmark-badge {
+  font-family: var(--font-type);
+  border: 2px solid var(--line-dark);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  transform: rotate(8deg);
+  position: relative;
+  user-select: none;
+  flex-shrink: 0;
+}
+.postmark-badge::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+}
+.postmark-badge strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   CASE FILES ARCHIVE (PINTEREST SCRAPBOOK CHIPS / CARDS)
+   ========================================================================== */
+.archive-section {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.archive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.archive-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  background: var(--bg-card-alt);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  border-color: var(--ink-primary);
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.case-card {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.case-card:hover {
+  transform: translateY(-3px) rotate(0.4deg);
+  background: var(--bg-card);
+  border-color: var(--ink-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.case-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.case-docket-no {
+  font-family: var(--font-type);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.case-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.case-badge {
+  font-family: var(--font-type);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.case-badge.fake {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+.case-badge.suspicious {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+.case-badge.genuine {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+.case-meta {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  font-style: italic;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   MAIN DETECTIVE DESK: WORKSTATION GRID
+   ========================================================================== */
+.desk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 940px) {
+  .desk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left & Right Dossier Sheets */
+.dossier-sheet {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.sheet-label {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-tag {
+  font-family: var(--font-type);
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Toolbar Buttons */
+.desk-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-tool {
+  font-family: var(--font-type);
+  font-size: 12px;
+  background: var(--bg-card-alt);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.btn-tool:hover {
+  background: var(--bg-card);
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   EVIDENCE DROPZONE & ATTACHMENT CARD (PDF, IMAGES, OCR)
+   ========================================================================== */
+.evidence-dropzone {
+  border: 2px dashed var(--line-dark);
+  border-radius: 10px;
+  background: var(--bg-card-alt);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.evidence-dropzone:hover, .evidence-dropzone.dragover {
+  border-color: var(--brass);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+}
+.dropzone-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dropzone-icon {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--brass-dark);
+  flex-shrink: 0;
+}
+.dropzone-text {
+  text-align: left;
+  flex: 1;
+  min-width: 200px;
+}
+.dropzone-main {
+  font-family: var(--font-type);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.dropzone-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.btn-browse-file {
+  font-family: var(--font-type);
+  font-size: 11px;
+  padding: 6px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.btn-browse-file:hover {
+  background: var(--ink-primary);
+  color: var(--bg-card);
+}
+
+.attachment-card {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--line-dark);
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.attachment-card.active {
+  display: flex;
+}
+.attach-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.attach-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  border: 1px solid var(--line-dark);
+  object-fit: cover;
+  display: none;
+  background: #fff;
+  flex-shrink: 0;
+}
+.attach-meta {
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  min-width: 0;
+}
+.attach-name {
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+.attach-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+.attach-remove {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.attach-remove:hover {
+  color: var(--red);
+  background: var(--red-bg);
+}
+
+.extract-progress {
+  display: none;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.extract-progress.active {
+  display: flex;
+}
+
+/* Form Controls */
+.field-row {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+label.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+label.field-label span.hint {
+  font-weight: normal;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-family: var(--font-type);
+}
+
+input.input-text, textarea.input-area {
+  width: 100%;
+  font-family: var(--font-type);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  padding: 12px 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  line-height: 1.6;
+}
+
+input.input-text:focus, textarea.input-area:focus {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+  background: var(--bg-card);
+}
+
+textarea.input-area {
+  min-height: 240px;
+  resize: vertical;
+  background-image: linear-gradient(var(--bg-input) calc(100% - 1px), var(--line-light) calc(100% - 1px));
+  background-size: 100% 27px;
+  line-height: 27px;
+  padding-top: 10px;
+}
+
+.char-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+/* Big Action Button */
+.btn-examine {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 14px 20px;
+  background: radial-gradient(circle at 30% 30%, #3a3026, var(--ink-primary) 80%);
+  color: #faf6ee;
+  border: 1px solid var(--ink-primary);
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(36, 29, 23, 0.25);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+.btn-examine:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(36, 29, 23, 0.35);
+  filter: brightness(1.1);
+}
+.btn-examine:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-examine:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.err-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  font-size: 13px;
+  display: none;
+}
+.err-banner:not(:empty) {
+  display: block;
+}
+
+/* ==========================================================================
+   RESULTS DOSSIER: VINTAGE ANALOG GAUGE & RUBBER STAMP
+   ========================================================================== */
+.empty-desk {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--ink-muted);
+}
+.empty-stamp {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 16px;
+  opacity: 0.45;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--line-dark);
+  border-radius: 50%;
+  font-size: 38px;
+}
+.empty-desk h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+.empty-desk p {
+  font-size: 13.5px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* Top Verdict Header Box */
+.verdict-box {
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.verdict-box.red {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+.verdict-box.amber {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.verdict-box.green {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+@media (max-width: 580px) {
+  .verdict-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+/* Analog Dial Gauge */
+.gauge-container {
+  width: 140px;
+  height: 95px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gauge-svg {
+  width: 140px;
+  height: 85px;
+  overflow: visible;
+}
+
+.gauge-needle {
+  transform-origin: 70px 70px;
+  transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gauge-score-readout {
+  position: absolute;
+  bottom: 0;
+  font-family: var(--font-type);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Distressed Stamped Verdict */
+.verdict-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+@media (max-width: 580px) {
+  .verdict-details {
+    align-items: center;
+  }
+}
+
+.rubber-stamp {
+  display: inline-block;
+  font-family: var(--font-type);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 3.5px double currentColor;
+  border-radius: 4px;
+  animation: stampDrop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  position: relative;
+  transform-origin: center center;
+}
+
+@keyframes stampDrop {
+  0% {
+    transform: scale(3.2) rotate(-16deg);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  60% {
+    transform: scale(0.92) rotate(var(--target-rot, -3deg));
+    opacity: 1;
+    filter: blur(0);
+  }
+  80% {
+    transform: scale(1.05) rotate(var(--target-rot, -3deg));
+  }
+  100% {
+    transform: scale(1) rotate(var(--target-rot, -3deg));
+    opacity: 1;
+  }
+}
+
+.verdict-headline {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+.verdict-subtext {
+  font-family: var(--font-type);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+/* Dossier Quick Action Bar */
+.dossier-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Section Headings */
+.sec-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+  margin: 22px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sec-title span.count-badge {
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  font-weight: normal;
+  padding: 2px 7px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-muted);
+}
+
+/* Interactive Flag & Signal Cards */
+.item-card {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+.item-card:hover {
+  background: var(--bg-card);
+  border-color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(2px);
+}
+.item-card.active-target {
+  border-color: var(--red);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 2px var(--red-border);
+}
+
+.item-card .item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.item-card p.item-why {
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.item-card .item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--font-type);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.btn-jump-text {
+  background: transparent;
+  border: 0;
+  font-family: var(--font-type);
+  font-size: 11px;
+  color: var(--brass-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+.btn-jump-text:hover {
+  color: var(--ink-primary);
+}
+
+.sev-badge {
+  font-family: var(--font-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 2px 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.sev-badge.critical {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+.sev-badge.high {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+.sev-badge.medium {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+.sev-badge.low {
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+}
+.sev-badge.good {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+
+/* AI Coprocessor / Second Opinion Box */
+.ai-opinion-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brass);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 14px;
+}
+.ai-opinion-box .ai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.ai-reasons-list {
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* Intercepted Listing Highlighting Container */
+.evidence-dossier {
+  background: var(--bg-input);
+  border: 1px solid var(--line-dark);
+  border-radius: 9px;
+  padding: 14px;
+  font-family: var(--font-type);
+  font-size: 13px;
+  line-height: 1.7;
+  max-height: 280px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+mark.scam-mark {
+  background: var(--red-mark);
+  color: var(--ink-primary);
+  border-bottom: 2px solid var(--red-border);
+  padding: 1px 3px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+mark.scam-mark:hover, mark.scam-mark.active-ink {
+  background: var(--red);
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--red-border);
+}
+
+mark.trust-mark {
+  background: var(--green-mark);
+  color: var(--ink-primary);
+  border-bottom: 2px solid var(--green-border);
+  padding: 1px 3px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+mark.trust-mark:hover, mark.trust-mark.active-ink {
+  background: var(--green);
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--green-border);
+}
+
+/* Extracted Entities Table / Badges */
+.intel-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+}
+.intel-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.intel-row:last-child {
+  margin-bottom: 0;
+}
+.intel-key {
+  width: 75px;
+  font-family: var(--font-type);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.intel-vals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--ink-primary);
+}
+.intel-tag {
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.intel-tag.warn {
+  border-color: var(--amber-border);
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+/* Interactive Safety Protocol (Checklist) */
+.protocol-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+.protocol-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.protocol-item:hover {
+  background: var(--bg-card);
+  border-color: var(--ink-primary);
+}
+.protocol-item.checked {
+  opacity: 0.65;
+  text-decoration: line-through;
+  background: var(--bg-card);
+}
+.protocol-check {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FOOTER & STATUTORY NOTICE
+   ========================================================================== */
+footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-notice {
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.helpline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-type);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  border-radius: 999px;
+  text-decoration: none;
+  margin: 0 4px;
+  transition: all 0.15s ease;
+}
+.helpline-pill:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MODALS: SCAM RULEBOOK & EMERGENCY CYBERCRIME GUIDE
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 12, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop.open {
+  display: grid;
+}
+
+.modal-dialog {
+  background: var(--bg-card);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding: 26px;
+  position: relative;
+  animation: modalEnter 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalEnter {
+  from { transform: scale(0.95) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-card-alt);
+  color: var(--ink-primary);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.modal-close:hover {
+  background: var(--ink-primary);
+  color: var(--bg-card);
+}
+
+.modal-head {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.modal-sub {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line-light);
+  padding-bottom: 12px;
+}
+
+/* Toast Notification */
+.toast-notice {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  font-family: var(--font-type);
+  font-size: 12.5px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  display: none;
+  animation: toastIn 0.2s ease-out;
+}
+@keyframes toastIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   OFFICIAL PRINT CASE DOSSIER STYLESHEET
+   ========================================================================== */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+  .washi-strip, .washi-corner-l, .washi-corner-r, .paperclip-accent,
+  .archive-section, .desk-tools, .evidence-dropzone, .attachment-card, .extract-progress,
+  .btn-examine, .header-actions, .dossier-actions, footer, .modal-backdrop, .btn-jump-text {
+    display: none !important;
+  }
+  .desk-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .dossier-sheet {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    padding: 12px !important;
+  }
+  .rubber-stamp {
+    animation: none !important;
+    border: 3px double #000 !important;
+  }
+}
+
+/* ---- Community database additions ---- */
+.community-stats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.community-stats .sheet-tag { white-space:nowrap; }
+.community-top-flags { font-family:var(--font-type); font-size:12px; color:var(--ink-muted); margin-bottom:14px; }
+.community-snippet { font-family:var(--font-type); font-size:12px; color:var(--ink-secondary); margin:6px 0 8px; line-height:1.45; overflow-wrap:anywhere; }
+.community-empty { font-family:var(--font-type); font-size:13px; color:var(--ink-muted); padding:10px 2px; }
+.community-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+.community-actions .btn-tool.voted { background:var(--ink-primary); color:var(--bg-card); border-color:var(--ink-primary); }
+.community-note { font-family:var(--font-type); font-size:12px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Washi tape at top of the master file -->
+  <div class="washi-strip"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-topbar">
+      <div class="docket-badge">
+        <span>🏛️ CENTRAL DISPATCH BUREAU</span>
+        <span>•</span>
+        <span>DOSSIER REF: <b id="dossierRef">#JG-2026-ABES</b></span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon-pill" id="soundBtn" title="Toggle mechanical sound effects">
+          <span id="soundIcon">🔊</span> <span id="soundText">Audio: On</span>
+        </button>
+        <button class="btn-icon-pill" id="themeBtn" title="Toggle Vintage Parchment / Midnight Noir theme">
+          <span id="themeIcon">🕯️</span> <span id="themeText">Parchment</span>
+        </button>
+        <button class="btn-icon-pill" id="rulebookBtn" title="Inspect the 14 Scam Heuristics & Trust Rules">
+          <span>📖</span> <span>Codex</span>
+        </button>
+        <button class="btn-icon-pill" id="helplineBtn" title="Cybercrime Emergency Hotline 1930 Guide">
+          <span>🚨</span> <span>1930 Guide</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="brand-unit">
+        <div class="wax-seal" id="sealIcon" title="JobGuard Official Seal of Verification">JG</div>
+        <div class="title-group">
+          <h1>JobGuard <span class="edition">Investigation Bureau</span></h1>
+          <p>Forensic examination of internship offers, job posts & WhatsApp recruitments. Detects advance-fee traps, identity theft & task fraud line by line.</p>
+        </div>
+      </div>
+      <div class="postmark-badge" title="Verified Heuristic Engine">
+        <strong>VERIFIED</strong>
+        <span>JOBGUARD</span>
+        <span>2026-HQ</span>
+        <span>DELHI-NCR</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CASE FILES ARCHIVE (PINTEREST SCRAPBOOK CHIPS / CARDS) -->
+  <section class="archive-section" aria-label="Sample Archived Case Files">
+    <div class="washi-corner-l"></div>
+    <div class="washi-corner-r"></div>
+
+    <div class="archive-header">
+      <div class="archive-title">
+        <span>📂</span>
+        <span>Archived Case Evidence (Sample Files)</span>
+      </div>
+      <div class="archive-filters">
+        <button class="filter-btn active" data-filter="all">All Cases</button>
+        <button class="filter-btn" data-filter="fake">🚨 Confirmed Scams</button>
+        <button class="filter-btn" data-filter="suspicious">⚠️ Suspicious</button>
+        <button class="filter-btn" data-filter="genuine">✅ Genuine Roles</button>
+      </div>
+    </div>
+
+    <div class="case-grid" id="caseGrid">
+      <!-- Injected dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- MAIN WORKSTATION GRID -->
+  <main class="desk-grid">
+    <!-- LEFT: INTERCEPTED LISTING DESK -->
+    <section class="dossier-sheet" aria-label="Listing Input Docket">
+      <div class="washi-strip"></div>
+      <div class="paperclip-accent"></div>
+      <div class="sheet-head">
+        <div class="sheet-label">
+          <span>📝</span>
+          <span>Intercepted Suspect Listing</span>
+        </div>
+        <span class="sheet-tag">EXHIBIT A</span>
+      </div>
+
+      <!-- WORKSTATION TOOLS -->
+      <div class="desk-tools">
+        <button class="btn-tool" id="uploadBtn" title="Upload PDF offer letter, docx, or screenshot">
+          <span>📎</span> <span>Upload File / Photo</span>
+        </button>
+        <button class="btn-tool" id="samplePdfBtn" title="Load sample PDF offer letter">
+          <span>📄</span> <span>Try Sample PDF</span>
+        </button>
+        <button class="btn-tool" id="pasteBtn" title="Paste text from clipboard">
+          <span>📋</span> <span>Paste Text</span>
+        </button>
+        <button class="btn-tool" id="randomBtn" title="Load random sample case">
+          <span>🎲</span> <span>Random Case</span>
+        </button>
+        <button class="btn-tool" id="clearBtn" title="Clear all text fields">
+          <span>🧹</span> <span>Clear Desk</span>
+        </button>
+      </div>
+
+      <!-- VINTAGE EVIDENCE ATTACHMENT DROPZONE -->
+      <div class="evidence-dropzone" id="dropzone" title="Drag & drop PDF, Word doc, or screenshot photo">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt,.rtf,.eml,.png,.jpg,.jpeg,.webp,.bmp" style="display:none;">
+        <div class="dropzone-inner">
+          <div class="dropzone-icon">📎</div>
+          <div class="dropzone-text">
+            <div class="dropzone-main">DROP SUSPECT DOCUMENT OR PHOTO HERE</div>
+            <div class="dropzone-sub">Accepts <b>PDF Offer Letters</b>, <b>WhatsApp Screenshots (PNG/JPG)</b>, <b>Word Docs</b>, or paste screenshot with <b>Ctrl + V</b></div>
+          </div>
+          <button type="button" class="btn-browse-file" id="browseFileBtn">Browse Files</button>
+        </div>
+      </div>
+
+      <!-- ACTIVE ATTACHMENT BADGE -->
+      <div class="attachment-card" id="attachmentCard">
+        <div class="attach-info">
+          <img class="attach-thumb" id="attachThumb" alt="Screenshot thumbnail">
+          <div class="attach-meta">
+            <div class="attach-name" id="attachName">document.pdf</div>
+            <div class="attach-sub" id="attachSub">PDF Document · 42 KB</div>
+          </div>
+        </div>
+        <button type="button" class="attach-remove" id="removeAttachBtn" title="Detach evidence file">&times;</button>
+      </div>
+
+      <!-- EXTRACTION / OCR PROGRESS BANNER -->
+      <div class="extract-progress" id="extractProgress">
+        <span id="extractStatusText">Scanning document...</span>
+        <span id="extractMeter" style="font-weight:700;">[████░░░░░░]</span>
+      </div>
+
+      <div class="field-row">
+        <label class="field-label" for="company">
+          <span>Organization / Employer Name</span>
+          <span class="hint">Optional · Auto-detected from documents</span>
+        </label>
+        <input class="input-text" id="company" placeholder="e.g. Finvista Technologies Pvt Ltd" maxlength="120" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <label class="field-label" for="text">
+          <span>Full Listing, WhatsApp Message, Offer Letter or OCR Extracted Text</span>
+          <span class="hint">Min 20 characters</span>
+        </label>
+        <textarea class="input-area" id="text" placeholder="Paste the suspect message, internship offer, Telegram forward, or upload a PDF/screenshot above for forensic review…"></textarea>
+        <div class="char-bar">
+          <span id="wordCount">0 words · ~0 min read</span>
+          <span id="charCount">0 / 8,000 chars</span>
+        </div>
+      </div>
+
+      <button class="btn-examine" id="go">
+        <span>🔍</span>
+        <span id="goText">EXAMINE LISTING FOR FRAUD</span>
+      </button>
+
+      <div class="err-banner" id="err" role="alert"></div>
+    </section>
+
+    <!-- RIGHT: FORENSIC VERDICT & EVIDENCE DOSSIER -->
+    <section class="dossier-sheet" id="out" aria-live="polite" aria-label="Forensic Verdict Dossier">
+      <div class="washi-strip"></div>
+      <div class="sheet-head">
+        <div class="sheet-label">
+          <span>📑</span>
+          <span>Forensic Case Dossier</span>
+        </div>
+        <span class="sheet-tag" id="statusBadge">AWAITING EVIDENCE</span>
+      </div>
+
+      <div class="empty-desk" id="emptyPlaceholder">
+        <div class="empty-stamp">🔍</div>
+        <h3>No Suspect Listing Loaded</h3>
+        <p>Paste a listing on the left, upload a PDF/screenshot, or select an archived case from the ribbon above to generate an official fraud analysis dossier.</p>
+      </div>
+
+      <div id="resultsContent" style="display: none;">
+        <!-- Injected dynamically on analysis -->
+      </div>
+    </section>
+  </main>
+
+  <!-- COMMUNITY CASE FILES (filled only by real user reports) -->
+  <section class="archive-section" aria-label="Community Case Files" style="margin-top:26px;">
+    <div class="washi-corner-l"></div>
+    <div class="washi-corner-r"></div>
+    <div class="archive-header">
+      <div class="archive-title">
+        <span>👥</span>
+        <span>Community Case Files (Reported by Users)</span>
+      </div>
+    </div>
+    <div class="community-stats" id="communityStats"></div>
+    <div class="community-top-flags" id="communityTopFlags"></div>
+    <div class="case-grid" id="communityGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-notice">
+      <strong>STATUTORY ADVISORY:</strong> JobGuard is an investigative decision aid and heuristic screening instrument, not definitive legal proof. Genuine employers never charge registration, training, or laptop fees. Verify employers on the official Ministry of Corporate Affairs portal (MCA21) and your college placement cell.
+    </div>
+    <div class="footer-actions">
+      <span>Report cyber fraud:</span>
+      <a href="tel:1930" class="helpline-pill">📞 Dial 1930</a>
+      <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="helpline-pill">🌐 cybercrime.gov.in</a>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL: SCAM CODEX & HEURISTICS -->
+<div class="modal-backdrop" id="codexModal">
+  <div class="modal-dialog">
+    <button class="modal-close" id="closeCodexBtn" aria-label="Close Codex">&times;</button>
+    <h2 class="modal-head">JobGuard Heuristic Rulebook</h2>
+    <p class="modal-sub">How our deterministic forensic engine and AI coprocessor detect employment deception.</p>
+    
+    <div style="font-size: 13.5px; line-height: 1.6; color: var(--ink-secondary);">
+      <h3 style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary); margin: 14px 0 6px;">🚩 Critical Red Flags</h3>
+      <ul style="padding-left: 20px; margin-bottom: 14px;">
+        <li><b>Upfront Fees (+40 Pts · Floor 70):</b> Any demand for registration, security deposit, onboarding kit, or certificate fees.</li>
+        <li><b>Identity Extraction (+28 Pts · Floor 70):</b> Soliciting Aadhaar, PAN card, bank details, or OTPs before verified joining.</li>
+        <li><b>Payment Channels (+15 Pts):</b> Requests to transfer money via UPI, Paytm, PhonePe, or QR codes.</li>
+        <li><b>Guaranteed Selection / No Interview (+18 Pts):</b> Claims of "instant selection", "no test required", or "direct offer".</li>
+        <li><b>Chat-Only Recruitment (+15 Pts):</b> Limiting contact to WhatsApp or Telegram without corporate domain email.</li>
+        <li><b>Task & Typing Scams (+16 Pts):</b> Video liking, ad watching, and data entry paying unrealistically high daily stipends.</li>
+      </ul>
+
+      <h3 style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary); margin: 14px 0 6px;">🛡️ Verifiable Trust Signals</h3>
+      <ul style="padding-left: 20px; margin-bottom: 14px;">
+        <li><b>Explicit No-Fee Pledge (-10 Pts):</b> Clear affirmation that candidate payments are never solicited.</li>
+        <li><b>Defined Selection Screening (-8 Pts):</b> Formal rounds (technical assessments, coding tests, HR interviews).</li>
+        <li><b>Official Career Portal (-6 Pts):</b> Applications directed through company domain or established job portals.</li>
+        <li><b>Corporate Email Match (-12 Pts):</b> Contact email domain matches registered enterprise name.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EMERGENCY 1930 & REPORTING GUIDE -->
+<div class="modal-backdrop" id="helplineModal">
+  <div class="modal-dialog">
+    <button class="modal-close" id="closeHelpBtn" aria-label="Close Guide">&times;</button>
+    <h2 class="modal-head">Emergency Cybercrime Reporting Guide</h2>
+    <p class="modal-sub">Immediate steps if you have encountered or lost money to an internship scam.</p>
+    
+    <div style="font-size: 13.5px; line-height: 1.6; color: var(--ink-secondary);">
+      <div style="background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 8px; padding: 12px; margin-bottom: 14px; color: var(--red);">
+        <strong>🚨 THE GOLDEN 2-HOUR WINDOW:</strong> If money was transferred via UPI or bank transfer, call <b>1930</b> immediately. Quick reporting enables the National Cyber Crime Reporting Portal (NCRP) to freeze the fraudster's beneficiary account!
+      </div>
+
+      <h3 style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary); margin: 12px 0 6px;">1. File an Official Cyber Complaint</h3>
+      <p>Visit <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="color: var(--brass-dark); font-weight: 600;">cybercrime.gov.in</a> and select <i>"Report Other Cyber Crimes"</i>. Keep screenshot evidence, transaction IDs (UTR numbers), and phone numbers ready.</p>
+
+      <h3 style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary); margin: 16px 0 6px;">2. Report Number on Chakshu (DoT)</h3>
+      <p>Submit fraudulent WhatsApp/calling numbers on the Department of Telecommunications' <b>Chakshu Portal</b> (<a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener" style="color: var(--brass-dark);">sancharsaathi.gov.in/sfc/</a>) to block the scammer's SIM cards.</p>
+
+      <h3 style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary); margin: 16px 0 6px;">3. Copy Complaint Draft Template</h3>
+      <div style="background: var(--bg-card-alt); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-family: var(--font-type); font-size: 12px; margin-bottom: 8px;" id="templateText">Sir/Madam, I was contacted on WhatsApp by an individual claiming to represent [Company Name] offering an internship. They demanded an advance registration fee of Rs. [Amount] via UPI. No interview was conducted. Suspect phone number: [Phone]. Please take immediate action.</div>
+      <button class="btn-tool" id="copyTemplateBtn"><span>📋</span> <span>Copy Template to Clipboard</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-notice" id="toast">Evidence copied to clipboard!</div>
+
+<!-- ==========================================================================
+   INTERACTIVE SCRIPT ENGINE
+   ========================================================================== */
+-->
+<script>
+/* ==========================================================================
+   1. UTILITIES & AUDIO SYNTHESIS (WEB AUDIO API)
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let audioCtx = null;
+let soundEnabled = true;
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+// Vintage mechanical typewriter key click
+function playTypewriter() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(700 + Math.random() * 500, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.035);
+    
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1200, ctx.currentTime);
+    filter.Q.setValueAtTime(3, ctx.currentTime);
+    
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+    
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    
+    osc.start();
+    osc.stop(ctx.currentTime + 0.04);
+  } catch(e) {}
+}
+
+// Heavy wooden rubber stamp impact
+function playStampThud() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(110, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.18);
+    gain.gain.setValueAtTime(0.35, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.22);
+    
+    const bufferSize = Math.floor(ctx.sampleRate * 0.05);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.12, ctx.currentTime);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+    noise.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start();
+  } catch(e) {}
+}
+
+// Vintage desk bell chime
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    [523.25, 659.25].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.09);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.09);
+      osc.stop(ctx.currentTime + i * 0.09 + 0.6);
+    });
+  } catch(e) {}
+}
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+
+/* ==========================================================================
+   2. SAMPLE CASES MANAGEMENT
+   ========================================================================== */
+let sampleList = [];
+
+function renderSamples(samples, filter = 'all') {
+  const filtered = samples.filter(s => filter === 'all' || s.expected === filter);
+  $('caseGrid').innerHTML = filtered.map((s, idx) => {
+    const realIdx = samples.indexOf(s);
+    const badgeClass = s.expected === 'fake' ? 'fake' : (s.expected === 'suspicious' ? 'suspicious' : 'genuine');
+    const badgeLabel = s.expected === 'fake' ? 'CRITICAL SCAM' : (s.expected === 'suspicious' ? 'SUSPICIOUS' : 'GENUINE ROLE');
+    return `
+      <div class="case-card" data-idx="${realIdx}" tabindex="0" role="button" aria-label="Examine ${esc(s.title)}">
+        <div class="case-top">
+          <span class="case-docket-no">#CASE-0${realIdx + 1}</span>
+          <span class="case-badge ${badgeClass}">${badgeLabel}</span>
+        </div>
+        <div class="case-title">${esc(s.title)}</div>
+        <div class="case-meta">
+          <span>${s.company ? esc(s.company) : 'Unspecified entity'}</span>
+          <span>Click to Inspect ➔</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Fetch samples
+fetch('/api/samples').then(r => r.json()).then(list => {
+  sampleList = list;
+  renderSamples(sampleList, 'all');
+}).catch(() => {});
+
+// Sample Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    playTypewriter();
+    renderSamples(sampleList, btn.dataset.filter);
+  });
+});
+
+// Click on a case card
+$('caseGrid').addEventListener('click', ev => {
+  const card = ev.target.closest('.case-card');
+  if (!card) return;
+  const s = sampleList[card.dataset.idx];
+  if (!s) return;
+  loadSample(s);
+});
+
+$('caseGrid').addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' || ev.key === ' ') {
+    const card = ev.target.closest('.case-card');
+    if (card) {
+      ev.preventDefault();
+      const s = sampleList[card.dataset.idx];
+      if (s) loadSample(s);
+    }
+  }
+});
+
+function loadSample(s) {
+  playTypewriter();
+  $('company').value = s.company || '';
+  $('text').value = s.text || '';
+  updateWordCount();
+  $('dossierRef').textContent = `#CASE-${s.id.toUpperCase()}`;
+  $('attachmentCard').classList.remove('active');
+  analyse();
+}
+
+/* ==========================================================================
+   3. TEXT AREA WORD & CHAR COUNT
+   ========================================================================== */
+function updateWordCount() {
+  const val = $('text').value;
+  const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+  const chars = val.length;
+  const readTime = Math.max(1, Math.round(words / 180));
+  $('wordCount').textContent = `${words} words · ~${readTime} min read`;
+  $('charCount').textContent = `${chars} / 8,000 chars`;
+}
+$('text').addEventListener('input', () => {
+  updateWordCount();
+  playTypewriter();
+});
+
+// Toolbar buttons
+$('pasteBtn').addEventListener('click', async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text) {
+      $('text').value = text;
+      updateWordCount();
+      playTypewriter();
+      showToast("Pasted from clipboard!");
+    }
+  } catch(e) {
+    showToast("Please allow clipboard permission or paste manually.");
+  }
+});
+
+$('randomBtn').addEventListener('click', () => {
+  if (!sampleList.length) return;
+  const rand = sampleList[Math.floor(Math.random() * sampleList.length)];
+  loadSample(rand);
+});
+
+$('clearBtn').addEventListener('click', () => {
+  $('company').value = '';
+  $('text').value = '';
+  updateWordCount();
+  $('err').textContent = '';
+  $('resultsContent').style.display = 'none';
+  $('emptyPlaceholder').style.display = 'block';
+  $('statusBadge').textContent = 'AWAITING EVIDENCE';
+  $('attachmentCard').classList.remove('active');
+  $('extractProgress').classList.remove('active');
+  playTypewriter();
+});
+
+/* ==========================================================================
+   4. FILE UPLOADS, PDFS, DOCX & CLIENT-SIDE IMAGE OCR (Tesseract.js)
+   ========================================================================== */
+const dropzone = $('dropzone');
+const fileInput = $('fileInput');
+const attachCard = $('attachmentCard');
+const attachName = $('attachName');
+const attachSub = $('attachSub');
+const attachThumb = $('attachThumb');
+const extractProgress = $('extractProgress');
+const extractStatusText = $('extractStatusText');
+const extractMeter = $('extractMeter');
+
+// Open file selector
+$('uploadBtn').addEventListener('click', () => fileInput.click());
+$('browseFileBtn').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+dropzone.addEventListener('click', () => fileInput.click());
+
+// Drag and drop events
+['dragenter', 'dragover'].forEach(eventName => {
+  dropzone.addEventListener(eventName, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.add('dragover');
+  });
+});
+['dragleave', 'drop'].forEach(eventName => {
+  dropzone.addEventListener(eventName, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.remove('dragover');
+  });
+});
+
+dropzone.addEventListener('drop', e => {
+  const dt = e.dataTransfer;
+  const files = dt.files;
+  if (files && files.length) {
+    handleFile(files[0]);
+  }
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files && fileInput.files.length) {
+    handleFile(fileInput.files[0]);
+  }
+});
+
+// Clipboard Image Paste (Ctrl + V anywhere)
+window.addEventListener('paste', e => {
+  const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.type.indexOf('image') === 0) {
+      const file = item.getAsFile();
+      if (file) {
+        handleFile(file);
+        break;
+      }
+    }
+  }
+});
+
+// Try Sample PDF Button
+$('samplePdfBtn').addEventListener('click', async () => {
+  try {
+    playTypewriter();
+    updateProgress(true, "Fetching sample offer letter PDF...", "[░░░░░░░░░░]");
+    const res = await fetch('/api/sample-pdf');
+    if (!res.ok) throw new Error("Could not load sample PDF");
+    const blob = await res.blob();
+    const file = new File([blob], "fake_offer_letter.pdf", { type: "application/pdf" });
+    handleFile(file);
+  } catch(e) {
+    updateProgress(false);
+    showToast("Error loading sample PDF: " + e.message);
+  }
+});
+
+function updateProgress(show, status = "", meter = "") {
+  if (show) {
+    extractProgress.classList.add('active');
+    extractStatusText.textContent = status;
+    extractMeter.textContent = meter;
+  } else {
+    extractProgress.classList.remove('active');
+  }
+}
+
+async function handleFile(file) {
+  playTypewriter();
+  $('err').textContent = '';
+  const ext = file.name.split('.').pop().toLowerCase();
+  const isImage = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'tiff'].includes(ext) || file.type.startsWith('image/');
+
+  // Show attachment badge
+  attachCard.classList.add('active');
+  attachName.textContent = file.name;
+  const sizeKb = Math.round(file.size / 1024);
+  attachSub.textContent = `${ext.toUpperCase()} Document · ${sizeKb} KB`;
+
+  if (isImage) {
+    // Show image thumbnail
+    const url = URL.createObjectURL(file);
+    attachThumb.src = url;
+    attachThumb.style.display = 'block';
+    await processImageOCR(file);
+  } else {
+    attachThumb.style.display = 'none';
+    await processDocumentUpload(file);
+  }
+}
+
+async function processDocumentUpload(file) {
+  updateProgress(true, `Extracting forensic text from ${file.name}...`, "[████░░░░░░]");
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      body: formData
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Failed to extract file text");
+
+    if (data.company) {
+      $('company').value = data.company;
+    }
+    if (data.text) {
+      $('text').value = data.text;
+      updateWordCount();
+      showToast(`Extracted ${data.text.length} chars from ${file.name}`);
+      playStampThud();
+      // Auto run analysis
+      analyse();
+    } else if (data.ocr_needed) {
+      showToast(data.message || "This PDF contains scanned images without a text layer.");
+    }
+  } catch(e) {
+    showToast(e.message);
+  } finally {
+    updateProgress(false);
+  }
+}
+
+async function processImageOCR(file) {
+  updateProgress(true, "Initializing Optical Character Recognition (OCR)...", "[░░░░░░░░░░]");
+  
+  if (typeof Tesseract === 'undefined') {
+    updateProgress(true, "Uploading image to server...", "[████░░░░░░]");
+    await processDocumentUpload(file);
+    return;
+  }
+
+  try {
+    const { data: { text } } = await Tesseract.recognize(
+      file,
+      'eng',
+      {
+        logger: m => {
+          if (m.status === 'recognizing text') {
+            const pct = Math.round((m.progress || 0) * 100);
+            const filled = Math.round(pct / 10);
+            const bar = '[' + '█'.repeat(filled) + '░'.repeat(10 - filled) + '] ' + pct + '%';
+            updateProgress(true, `OCR Scanning text: ${pct}%...`, bar);
+          }
+        }
+      }
+    );
+
+    const cleanText = text.trim();
+    if (cleanText.length >= 20) {
+      $('text').value = cleanText;
+      updateWordCount();
+      // Heuristic company name check
+      for (const line of cleanText.split('\n').slice(0, 5)) {
+        if (line.match(/(?:pvt|ltd|limited|technologies|solutions|corporation|inc)/i)) {
+          $('company').value = line.replace(/^(company|from|employer)\s*[:\-]\s*/i, '').trim();
+          break;
+        }
+      }
+      showToast("OCR complete! Text extracted from screenshot.");
+      playStampThud();
+      analyse();
+    } else {
+      showToast("No readable text detected in screenshot.");
+    }
+  } catch(err) {
+    showToast("OCR scan failed: " + err.message);
+  } finally {
+    updateProgress(false);
+  }
+}
+
+// Remove attachment
+$('removeAttachBtn').addEventListener('click', () => {
+  attachCard.classList.remove('active');
+  fileInput.value = '';
+  attachThumb.src = '';
+  attachThumb.style.display = 'none';
+  playTypewriter();
+});
+
+/* ==========================================================================
+   5. EVIDENCE HIGHLIGHTING WITH CODE-POINT AWARENESS & BI-DIRECTIONAL LINKS
+   ========================================================================== */
+function highlightEvidence(text, flags, signals) {
+  const items = [
+    ...flags.map((f, i) => ({ spans: f.spans || [], id: `flag-${i}`, type: 'scam' })),
+    ...signals.map((s, i) => ({ spans: s.spans || [], id: `signal-${i}`, type: 'trust' }))
+  ];
+
+  const rawSpans = [];
+  items.forEach(it => {
+    (it.spans || []).forEach(([s, e]) => {
+      if (s < e) rawSpans.push({ s, e, id: it.id, type: it.type });
+    });
+  });
+
+  rawSpans.sort((a, b) => a.s - b.s);
+
+  // Merge overlapping spans
+  const merged = [];
+  for (const cur of rawSpans) {
+    if (merged.length && cur.s <= merged[merged.length - 1].e) {
+      const last = merged[merged.length - 1];
+      last.e = Math.max(last.e, cur.e);
+      if (cur.type === 'scam') last.type = 'scam';
+      if (!last.ids.includes(cur.id)) last.ids.push(cur.id);
+    } else {
+      merged.push({ s: cur.s, e: cur.e, ids: [cur.id], type: cur.type });
+    }
+  }
+
+  // Slice code-points accurately
+  const chars = Array.from(text);
+  const cut = (a, b) => esc(chars.slice(a, b).join(''));
+  let html = '', pos = 0;
+  for (let idx = 0; idx < merged.length; idx++) {
+    const m = merged[idx];
+    const markClass = m.type === 'scam' ? 'scam-mark' : 'trust-mark';
+    html += cut(pos, m.s) + 
+      `<mark class="${markClass}" data-item-ids="${m.ids.join(' ')}" id="mark-${idx}" title="Click to view finding">${cut(m.s, m.e)}</mark>`;
+    pos = m.e;
+  }
+  return html + cut(pos, chars.length);
+}
+
+/* ==========================================================================
+   6. RESULTS DOSSIER RENDERING & INTERACTION
+   ========================================================================== */
+let latestResult = null;
+
+function render(r) {
+  latestResult = r;
+  $('emptyPlaceholder').style.display = 'none';
+  const container = $('resultsContent');
+  container.style.display = 'block';
+
+  // Sound & Stamp vibration
+  if (r.level === 'red') {
+    playStampThud();
+  } else if (r.level === 'amber') {
+    playStampThud();
+  } else {
+    playChime();
+  }
+
+  // Update Status badge
+  $('statusBadge').textContent = r.level === 'red' ? 'CRITICAL RISK' : (r.level === 'amber' ? 'SUSPICIOUS' : 'VERIFIED GENUINE');
+
+  // Gauge Angle (-90deg to +90deg)
+  const needleAngle = -90 + (r.score * 1.8);
+
+  // Stamp labels
+  const stampText = r.level === 'red' ? 'CONFIRMED FRAUD' : (r.level === 'amber' ? 'SUSPECT DISPATCH' : 'AUTHENTICATED');
+  const stampAngle = r.level === 'red' ? '-5deg' : (r.level === 'amber' ? '4deg' : '-3deg');
+
+  // Flags HTML
+  const flagsHtml = r.flags.length ? r.flags.map((f, i) => `
+    <div class="item-card" id="card-flag-${i}" data-flag-id="flag-${i}" tabindex="0">
+      <div class="item-head">
+        <span>${esc(f.label)}</span>
+        <span class="sev-badge ${f.severity}">${f.severity} · +${f.weight} pts</span>
+      </div>
+      <p class="item-why">${esc(f.why)}</p>
+      <div class="item-foot">
+        <span>Evidence: ${f.spans ? f.spans.length : 0} match(es)</span>
+        ${f.spans && f.spans.length ? `<button class="btn-jump-text" data-jump="flag-${i}">Inspect In Text ➔</button>` : `<span style="font-style:italic;">Listing-wide heuristic</span>`}
+      </div>
+    </div>
+  `).join('') : '<div class="item-card"><p class="item-why">No deceptive red flags were detected in this listing.</p></div>';
+
+  // Signals HTML
+  const signalsHtml = r.signals.length ? r.signals.map((s, i) => `
+    <div class="item-card" id="card-signal-${i}" data-signal-id="signal-${i}" tabindex="0">
+      <div class="item-head">
+        <span>${esc(s.label)}</span>
+        <span class="sev-badge good">TRUST · ${s.weight} pts</span>
+      </div>
+      <p class="item-why">${esc(s.why)}</p>
+      <div class="item-foot">
+        <span>Verifiable marker</span>
+        ${s.spans && s.spans.length ? `<button class="btn-jump-text" data-jump="signal-${i}">Inspect In Text ➔</button>` : `<span style="font-style:italic;">Verified attribute</span>`}
+      </div>
+    </div>
+  `).join('') : '<div class="item-card"><p class="item-why">No positive trust signals (corporate domain, clear hiring process) detected.</p></div>';
+
+  // AI Second opinion
+  const aiHtml = r.llm ? `
+    <div class="ai-opinion-box">
+      <div class="ai-head">
+        <span>🤖 AI Forensic Review (${esc(r.llm.verdict.replace('_', ' ')).toUpperCase()})</span>
+        <span class="sev-badge ${r.llm.risk_score >= 60 ? 'critical' : (r.llm.risk_score >= 30 ? 'medium' : 'good')}">Risk ${r.llm.risk_score}/100</span>
+      </div>
+      <ul class="ai-reasons-list">
+        ${(r.llm.reasons || []).map(x => `<li>${esc(x)}</li>`).join('')}
+      </ul>
+      ${r.llm.advice ? `<p style="font-size:12px; margin-top:8px; font-style:italic;">"${esc(r.llm.advice)}"</p>` : ''}
+    </div>
+  ` : '';
+
+  // Entities Intel
+  const emails = (r.entities.emails || []).map(e => `
+    <span class="intel-tag ${['gmail.com','yahoo.com','outlook.com','hotmail.com'].includes(e.domain) ? 'warn' : ''}">
+      ✉️ ${esc(e.value)} ${['gmail.com','yahoo.com','outlook.com','hotmail.com'].includes(e.domain) ? '(free inbox ⚠️)' : '(domain)'}
+    </span>
+  `).join('') || '<span style="color:var(--ink-muted);">None extracted</span>';
+
+  const phones = (r.entities.phones || []).map(p => `
+    <span class="intel-tag">📞 ${esc(p.value)}</span>
+  `).join('') || '<span style="color:var(--ink-muted);">None extracted</span>';
+
+  const urls = (r.entities.urls || []).map(u => `
+    <span class="intel-tag">🔗 ${esc(u.value)}</span>
+  `).join('') || '<span style="color:var(--ink-muted);">None extracted</span>';
+
+  // Safety Protocol Checklist
+  const protocolHtml = (r.advice || []).map((step, idx) => `
+    <li class="protocol-item" data-step-id="${idx}">
+      <input type="checkbox" class="protocol-check" id="chk-${idx}">
+      <label for="chk-${idx}" style="cursor:pointer;">${esc(step)}</label>
+    </li>
+  `).join('');
+
+  container.innerHTML = `
+    <!-- TOP VERDICT BOX -->
+    <div class="verdict-box ${r.level}">
+      <div class="gauge-container" title="Risk Score: ${r.score}/100">
+        <svg viewBox="0 0 140 85" class="gauge-svg">
+          <defs>
+            <radialGradient id="brassHub" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fcedb8" />
+              <stop offset="70%" stop-color="#b8860b" />
+              <stop offset="100%" stop-color="#5a4105" />
+            </radialGradient>
+          </defs>
+          <!-- Gauge Arcs -->
+          <path d="M 18 70 A 52 52 0 0 1 42 27" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" />
+          <path d="M 46 24 A 52 52 0 0 1 94 24" fill="none" stroke="var(--amber)" stroke-width="10" />
+          <path d="M 98 27 A 52 52 0 0 1 122 70" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round" />
+          <!-- Dial Center Hub -->
+          <circle cx="70" cy="70" r="14" fill="var(--bg-card)" stroke="var(--line-dark)" stroke-width="2" />
+          <!-- Animated Needle -->
+          <g class="gauge-needle" id="meterNeedle" transform="rotate(-90 70 70)">
+            <polygon points="68,70 70,18 72,70" fill="var(--ink-primary)" />
+            <polygon points="69,70 70,14 71,70" fill="var(--red)" />
+            <circle cx="70" cy="70" r="6" fill="url(#brassHub)" stroke="var(--ink-primary)" stroke-width="1" />
+          </g>
+        </svg>
+        <div class="gauge-score-readout">${r.score}<small style="font-size:11px;font-weight:normal;">/100</small></div>
+      </div>
+
+      <div class="verdict-details">
+        <div class="rubber-stamp" style="--target-rot: ${stampAngle};">${stampText}</div>
+        <div class="verdict-headline">${esc(r.verdict)}</div>
+        <div class="verdict-subtext">Threat Score: ${r.score}/100 ${r.llm ? '· Evaluated via Deterministic Rules + AI' : '· Heuristic Rule Engine'}</div>
+      </div>
+    </div>
+
+    <!-- DOSSIER ACTIONS -->
+    <div class="dossier-actions">
+      <button class="btn-tool" id="copySummaryBtn"><span>📋</span> <span>Copy Dossier Summary</span></button>
+      <button class="btn-tool" id="printReportBtn"><span>🖨️</span> <span>Print Official Report</span></button>
+      <button class="btn-tool" id="reportCyberBtn" style="color:var(--red);"><span>🚨</span> <span>Report on 1930</span></button>
+    </div>
+
+    <!-- FINDINGS: RED FLAGS -->
+    <div class="sec-title">
+      <span>🚩 Deceptive Red Flags</span>
+      <span class="count-badge">${r.flags.length} Detected</span>
+    </div>
+    <div id="flagsList">${flagsHtml}</div>
+
+    <!-- FINDINGS: TRUST SIGNALS -->
+    <div class="sec-title">
+      <span>🛡️ Verifiable Trust Signals</span>
+      <span class="count-badge">${r.signals.length} Found</span>
+    </div>
+    <div id="signalsList">${signalsHtml}</div>
+
+    <!-- AI ADVICE IF ANY -->
+    ${aiHtml}
+
+    <!-- EVIDENCE TEXT WITH HIGHLIGHTING -->
+    <div class="sec-title">
+      <span>🔍 Intercepted Evidence & Highlights</span>
+      <span class="count-badge">Click mark to sync</span>
+    </div>
+    <div class="evidence-dossier" id="evidenceBox">${highlightEvidence(r.text, r.flags, r.signals)}</div>
+
+    <!-- EXTRACTED ENTITIES -->
+    <div class="sec-title">
+      <span>📡 Extracted Contact Intelligence</span>
+      <span class="count-badge">OSINT</span>
+    </div>
+    <div class="intel-box">
+      <div class="intel-row">
+        <span class="intel-key">E-Mails</span>
+        <div class="intel-vals">${emails}</div>
+      </div>
+      <div class="intel-row">
+        <span class="intel-key">Phones</span>
+        <div class="intel-vals">${phones}</div>
+      </div>
+      <div class="intel-row">
+        <span class="intel-key">Portals</span>
+        <div class="intel-vals">${urls}</div>
+      </div>
+    </div>
+
+    <!-- STUDENT ACTION CHECKLIST -->
+    <div class="sec-title">
+      <span>⚖️ Mandatory Safety Protocol</span>
+      <span class="count-badge">Check as completed</span>
+    </div>
+    <ul class="protocol-list" id="protocolList">${protocolHtml}</ul>
+  `;
+
+  // Animate needle with smooth spring sweep
+  requestAnimationFrame(() => {
+    const needle = $('meterNeedle');
+    if (needle) {
+      needle.setAttribute('transform', `rotate(${needleAngle} 70 70)`);
+      needle.style.transform = `rotate(${needleAngle}deg)`;
+    }
+  });
+
+  // Attach interactive bi-directional jumps
+  bindInteractiveJumps();
+}
+
+/* ==========================================================================
+   7. BI-DIRECTIONAL HIGHLIGHT SYNC & DOSSIER ACTIONS
+   ========================================================================== */
+function bindInteractiveJumps() {
+  // Jump from Card Button -> Evidence Text
+  document.querySelectorAll('.btn-jump-text').forEach(btn => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const targetId = btn.dataset.jump;
+      jumpToEvidence(targetId);
+    });
+  });
+
+  // Clicking an Item Card
+  document.querySelectorAll('.item-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active-target'));
+      card.classList.add('active-target');
+      const targetId = card.dataset.flagId || card.dataset.signalId;
+      if (targetId) jumpToEvidence(targetId);
+    });
+  });
+
+  // Clicking an inline <mark> inside Evidence Dossier
+  document.querySelectorAll('mark.scam-mark, mark.trust-mark').forEach(mark => {
+    mark.addEventListener('click', () => {
+      const itemIds = (mark.dataset.itemIds || '').split(' ').filter(Boolean);
+      if (!itemIds.length) return;
+      playTypewriter();
+      
+      // Highlight matching cards
+      document.querySelectorAll('.item-card').forEach(c => c.classList.remove('active-target'));
+      itemIds.forEach(id => {
+        const matchingCard = $(`card-${id}`);
+        if (matchingCard) {
+          matchingCard.classList.add('active-target');
+          matchingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      // Pulse mark
+      document.querySelectorAll('mark').forEach(m => m.classList.remove('active-ink'));
+      mark.classList.add('active-ink');
+    });
+  });
+
+  // Safety Checklist Toggles
+  document.querySelectorAll('.protocol-item').forEach(item => {
+    item.addEventListener('click', (ev) => {
+      const chk = item.querySelector('.protocol-check');
+      if (ev.target !== chk) chk.checked = !chk.checked;
+      item.classList.toggle('checked', chk.checked);
+      playTypewriter();
+    });
+  });
+
+  // Dossier Action Buttons
+  $('copySummaryBtn').addEventListener('click', copyDossierSummary);
+  $('printReportBtn').addEventListener('click', () => window.print());
+  $('reportCyberBtn').addEventListener('click', () => {
+    $('helplineModal').classList.add('open');
+    playTypewriter();
+  });
+}
+
+function jumpToEvidence(targetId) {
+  playTypewriter();
+  const box = $('evidenceBox');
+  const marks = Array.from(box ? box.querySelectorAll('mark') : []).filter(m => (m.dataset.itemIds || '').split(' ').includes(targetId));
+  if (!marks.length || !box) return;
+  const firstMark = marks[0];
+  
+  // Smooth scroll within evidence box without jolting whole page
+  const boxRect = box.getBoundingClientRect();
+  const markRect = firstMark.getBoundingClientRect();
+  const relativeTop = markRect.top - boxRect.top + box.scrollTop;
+  box.scrollTo({
+    top: relativeTop - box.clientHeight / 2 + markRect.height / 2,
+    behavior: 'smooth'
+  });
+  
+  document.querySelectorAll('mark').forEach(m => m.classList.remove('active-ink'));
+  marks.forEach(m => m.classList.add('active-ink'));
+  setTimeout(() => {
+    marks.forEach(m => m.classList.remove('active-ink'));
+  }, 2400);
+}
+
+function copyDossierSummary() {
+  if (!latestResult) return;
+  const r = latestResult;
+  const flagsTxt = r.flags.map(f => `• [${f.severity.toUpperCase()}] ${f.label} (+${f.weight} pts)`).join('\n') || 'None';
+  const text = `=== JOBGUARD FORENSIC CASE DOSSIER ===\n` +
+    `Verdict: ${r.verdict.toUpperCase()}\n` +
+    `Risk Score: ${r.score} / 100 (${r.level.toUpperCase()})\n` +
+    `Company: ${$('company').value.trim() || 'Unspecified'}\n\n` +
+    `Red Flags Found:\n${flagsTxt}\n\n` +
+    `Recommended Actions:\n${r.advice.map(a => `• ${a}`).join('\n')}\n\n` +
+    `Report cybercrimes immediately at cybercrime.gov.in or dial 1930.`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast("Case dossier summary copied!");
+  }).catch(() => {
+    showToast("Unable to copy to clipboard.");
+  });
+}
+
+/* ==========================================================================
+   8. ANALYSIS API CALL
+   ========================================================================== */
+async function analyse() {
+  const errDiv = $('err');
+  errDiv.textContent = '';
+  
+  const textVal = $('text').value.trim();
+  const companyVal = $('company').value.trim();
+  
+  if (textVal.length < 20) {
+    errDiv.textContent = 'Please paste the suspect listing or message (at least 20 characters).';
+    playTypewriter();
+    return;
+  }
+
+  const goBtn = $('go');
+  const goText = $('goText');
+  goBtn.disabled = true;
+  goText.textContent = 'EXAMINING HEURISTICS & INTEL…';
+  $('statusBadge').textContent = 'INVESTIGATING';
+
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: textVal, company: companyVal})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Server error occurred during examination.');
+    render(data);
+    injectCommunity(data);
+    
+    // Auto-scroll on mobile
+    if (window.innerWidth < 820) {
+      $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch(e) {
+    errDiv.textContent = e.message;
+    $('statusBadge').textContent = 'EXAMINATION FAILED';
+  } finally {
+    goBtn.disabled = false;
+    goText.textContent = 'EXAMINE LISTING FOR FRAUD';
+  }
+}
+$('go').addEventListener('click', analyse);
+
+/* ==========================================================================
+   9. HEADER CONTROLS & MODALS
+   ========================================================================== */
+// Sound Toggle
+$('soundBtn').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  $('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+  $('soundText').textContent = soundEnabled ? 'Audio: On' : 'Audio: Mute';
+  $('soundBtn').classList.toggle('active', soundEnabled);
+  if (soundEnabled) playTypewriter();
+});
+
+// Theme Toggle (Parchment vs Midnight Noir)
+$('themeBtn').addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const nextTheme = isDark ? 'vintage' : 'dark';
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  $('themeIcon').textContent = isDark ? '🕯️' : '🌙';
+  $('themeText').textContent = isDark ? 'Parchment' : 'Midnight';
+  playTypewriter();
+});
+
+// Wax seal click
+$('sealIcon').addEventListener('click', () => {
+  playStampThud();
+  showToast("JobGuard Bureau of Verification · Estd. 2026");
+});
+
+// Rulebook / Codex Modal
+$('rulebookBtn').addEventListener('click', () => {
+  $('codexModal').classList.add('open');
+  playTypewriter();
+});
+$('closeCodexBtn').addEventListener('click', () => {
+  $('codexModal').classList.remove('open');
+});
+
+// 1930 Helpline Modal
+$('helplineBtn').addEventListener('click', () => {
+  $('helplineModal').classList.add('open');
+  playTypewriter();
+});
+$('closeHelpBtn').addEventListener('click', () => {
+  $('helplineModal').classList.remove('open');
+});
+
+// Close modals on clicking backdrop or Escape
+window.addEventListener('click', ev => {
+  if (ev.target.classList.contains('modal-backdrop')) {
+    ev.target.classList.remove('open');
+  }
+});
+window.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// Copy Template Button in Guide
+$('copyTemplateBtn').addEventListener('click', () => {
+  const comp = $('company').value.trim() || '[Company Name]';
+  let ph = '[Phone]';
+  if (latestResult && latestResult.entities && latestResult.entities.phones && latestResult.entities.phones.length) {
+    ph = latestResult.entities.phones[0].value;
+  }
+  const draft = `Sir/Madam, I was contacted on WhatsApp by an individual claiming to represent ${comp} offering an internship. They demanded an advance registration/security fee via UPI without interview. Suspect contact: ${ph}. Please take immediate action.`;
+  
+  navigator.clipboard.writeText(draft).then(() => {
+    showToast("Customized complaint template copied!");
+  }).catch(() => {
+    showToast("Template copied to clipboard!");
+  });
+});
+
+// Check Health & Provider for Badge
+fetch('/api/health').then(r => r.json()).then(data => {
+  if (data.ok && data.llm_enabled) {
+    $('dossierRef').textContent = `#JG-2026 (${String(data.provider || 'AI').toUpperCase()})`;
+  }
+}).catch(() => {});
+
+/* ==========================================================================
+   10. COMMUNITY DATABASE (scans + user reports stored on the server)
+   ========================================================================== */
+const KIND_ICON = {phone: '📞', email: '✉️', upi: '💸', domain: '🔗', company: '🏢'};
+
+function injectCommunity(r) {
+  const c = r.community;
+  const anchor = document.querySelector('#resultsContent .dossier-actions');
+  if (!c || !anchor) return;
+  const old = $('communityPanel'); if (old) old.remove();
+
+  const tags = (c.matches || []).map(m => {
+    const bits = [];
+    if (m.scam_reports) bits.push(`reported as scam by ${m.scam_reports} ${m.scam_reports === 1 ? 'person' : 'people'}`);
+    if (m.genuine_reports) bits.push(`marked genuine by ${m.genuine_reports}`);
+    if (!bits.length) bits.push(`seen in ${m.scans} earlier ${m.scans === 1 ? 'scan' : 'scans'}`);
+    return `<span class="intel-tag ${m.known ? 'warn' : ''}">${KIND_ICON[m.kind] || '•'} ${esc(m.value)} · ${esc(bits.join(', '))}</span>`;
+  }).join('');
+
+  let actions;
+  if (c.scan_id) {
+    const v = c.my_vote;
+    actions = `
+      <div class="community-actions">
+        <button class="btn-tool ${v === 'scam' ? 'voted' : ''}" data-vote="scam" style="color:${v === 'scam' ? '' : 'var(--red)'};"><span>🚨</span> <span>Report as scam</span></button>
+        <button class="btn-tool ${v === 'genuine' ? 'voted' : ''}" data-vote="genuine" style="color:${v === 'genuine' ? '' : 'var(--green)'};"><span>✅</span> <span>Mark as genuine</span></button>
+        <span class="community-note" id="voteNote">${v ? 'Your report is saved - you can change it.' : 'Helps other students. Your name is never stored.'}</span>
+      </div>`;
+  } else {
+    actions = `<div class="community-note">${c.offline ? 'Community database is unavailable right now - the analysis above is unaffected.' : 'Built-in demo case - not saved. Analyse a real listing to add it to the community data.'}</div>`;
+  }
+
+  const panel = document.createElement('div');
+  panel.id = 'communityPanel';
+  panel.innerHTML = `
+    <div class="sec-title">
+      <span>👥 Community Intelligence</span>
+      <span class="count-badge">${(c.matches || []).length} Contact(s) seen before</span>
+    </div>
+    <div class="intel-box">
+      <div class="intel-vals">${tags || '<span style="color:var(--ink-muted);">No earlier reports for the contacts in this listing.</span>'}</div>
+      ${actions}
+    </div>`;
+  anchor.insertAdjacentElement('afterend', panel);
+  panel.querySelectorAll('[data-vote]').forEach(b => b.addEventListener('click', () => sendVote(c.scan_id, b.dataset.vote)));
+  loadCommunity();
+}
+
+async function sendVote(scanId, label) {
+  try {
+    const res = await fetch('/api/report', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({scan_id: scanId, label})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not save the report.');
+    playStampThud();
+    showToast(label === 'scam' ? 'Reported as scam. Thank you!' : 'Marked as genuine. Thank you!');
+    if (latestResult && latestResult.community) { latestResult.community.my_vote = data.my_vote; injectCommunity(latestResult); }
+  } catch (e) { showToast(e.message); }
+}
+
+function loadCommunity() {
+  fetch('/api/stats').then(r => r.json()).then(s => {
+    $('communityStats').innerHTML = [
+      `${s.total_checks} listings checked`, `${s.flagged_high_risk} flagged high-risk`,
+      `${s.scam_reports} scam reports`, `${s.genuine_reports} marked genuine`, `${s.repeat_indicators} repeat contacts`
+    ].map(t => `<span class="sheet-tag">${esc(t)}</span>`).join('');
+    $('communityTopFlags').textContent = s.top_flags.length
+      ? 'Most common red flags: ' + s.top_flags.map(f => `${f.label} (${f.count})`).join(' · ')
+      : '';
+  }).catch(() => {});
+  fetch('/api/recent').then(r => r.json()).then(list => {
+    $('communityGrid').innerHTML = list.length ? list.map(x => {
+      const cls = x.scam > x.genuine ? 'fake' : (x.genuine > x.scam ? 'genuine' : 'suspicious');
+      const lab = x.scam > x.genuine ? 'REPORTED SCAM' : (x.genuine > x.scam ? 'MARKED GENUINE' : 'DISPUTED');
+      return `
+        <div class="case-card" style="cursor:default;">
+          <div class="case-top">
+            <span class="case-docket-no">#USER-${String(x.id).padStart(3, '0')}</span>
+            <span class="case-badge ${cls}">${lab}</span>
+          </div>
+          <div class="case-title">${esc(x.company || 'Unspecified entity')}</div>
+          <div class="community-snippet">${esc(x.text.slice(0, 140))}${x.text.length > 140 ? '…' : ''}</div>
+          <div class="case-meta"><span>Score ${x.score}/100</span><span>🚨 ${x.scam} · ✅ ${x.genuine}</span></div>
+        </div>`;
+    }).join('') : '<div class="community-empty">No reports yet. Analyse a listing and report it - this section fills up from real users.</div>';
+  }).catch(() => {});
+}
+loadCommunity();
+</script>
+</body>
+</html>

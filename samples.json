@@ -1,0 +1,44 @@
+[
+  {
+    "id": "fake-registration-fee",
+    "title": "Data-entry intern (fee scam)",
+    "expected": "fake",
+    "company": "",
+    "text": "🔥🔥 URGENT HIRING!!! Work From Home Data Entry Intern 🔥🔥\nEarn ₹40,000 per month sitting at home. Only typing work, no experience needed, any qualification can apply. NO INTERVIEW - direct joining!\nTo confirm your seat pay a refundable registration fee of ₹1,499 via UPI / Paytm. Limited seats, apply within 24 hours.\nContact HR on WhatsApp only: +91 98765 43210 or mail hr.careers.jobs@gmail.com"
+  },
+  {
+    "id": "fake-offer-letter",
+    "title": "Offer letter asking for Aadhaar + deposit",
+    "expected": "fake",
+    "company": "Nexora Technologies",
+    "text": "Congratulations! You have been selected as Software Developer Intern at Nexora Technologies without any interview.\nTo issue your offer letter please send your Aadhaar, PAN card and bank account details and pay ₹2,500 security deposit to our account. The amount is refundable after 3 months.\nTelegram us: t.me/nexora_hr  |  Email: nexora.hr2026@yahoo.com\nOffer valid only for 24 hours."
+  },
+  {
+    "id": "fake-task-scam",
+    "title": "Like-and-earn task scam",
+    "expected": "fake",
+    "company": "",
+    "text": "Part time job for students! Like and subscribe YouTube videos and earn ₹5,000 per day from your mobile. Task based work, guaranteed income, 100% selection.\nJoin our Telegram group: https://bit.ly/3xYzJob and message admin on WhatsApp to start today."
+  },
+  {
+    "id": "suspicious-whatsapp",
+    "title": "Paid training, WhatsApp-only apply",
+    "expected": "suspicious",
+    "company": "BrightPath Global",
+    "text": "BrightPath Global is hiring Digital Marketing Trainees. Stipend ₹12,000 per month after 2 months of paid training. Freshers can apply.\nSend your resume on WhatsApp 9876543210 to apply. Limited vacancies."
+  },
+  {
+    "id": "legit-cloud-intern",
+    "title": "Cloud engineering intern (genuine)",
+    "expected": "genuine",
+    "company": "Finvista Technologies Pvt Ltd",
+    "text": "Cloud Engineering Intern - Finvista Technologies Pvt Ltd, Noida (hybrid)\nStipend: ₹25,000 per month for 6 months.\nResponsibilities: build and monitor CI/CD pipelines, write infrastructure scripts, assist the platform team with incident reviews.\nRequirements: pursuing B.Tech in CS/IT, working knowledge of Linux and Python, basic Git.\nSelection process: online assessment, one technical interview and one HR round.\nApply at finvistatech.com/careers or write to careers@finvistatech.com. We never ask candidates for any fee or payment."
+  },
+  {
+    "id": "legit-research-intern",
+    "title": "University research internship (genuine)",
+    "expected": "genuine",
+    "company": "Applied Intelligence Lab, IIT Example",
+    "text": "Summer Research Internship in Machine Learning - Applied Intelligence Lab, IIT Example.\nEligibility: 2nd/3rd year B.Tech students with a CGPA of 8+. Skills required: Python, PyTorch basics.\nThe selection involves a short assessment and a research interview. Stipend ₹10,000 per month.\nSend your CV and a one-page statement of interest to internships@ail.iitexample.ac.in. No application fee."
+  }
+]
